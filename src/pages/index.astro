@@ -1,11 +1,349 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import "../styles/global.css";
+import Navbar from "../components/Navbar.jsx";
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Bangalore Tourism</title>
+  </head>
+
+  <body class="bg-gray-100">
+    <Navbar client:load />
+
+    <!-- CINEMATIC HERO (uses your uploaded image) -->
+    <section class="relative h-screen w-full overflow-hidden">
+      <!-- Using uploaded file as hero image for instant preview -->
+      <img 
+        src="../images/hero.jpg" 
+        alt="Bangalore city hero" 
+        class="absolute inset-0 h-full w-full object-cover animate-zoom"
+      />
+
+      <!-- Dark Cinematic Overlay -->
+      <div class="absolute inset-0 bg-gradient-to-b from-black/75 via-black/40 to-black/80"></div>
+
+      <!-- Hero Content -->
+      <div class="relative z-10 h-full flex flex-col items-center justify-center text-center px-4">
+        <h1 class="text-5xl md:text-7xl font-extrabold text-white drop-shadow-xl animate-fade-up">
+          Discover Bangalore
+        </h1>
+
+        <p class="text-lg md:text-2xl text-gray-200 mt-4 max-w-3xl leading-relaxed animate-fade-up delay-150">
+          The Garden City — where history, nature, food and technology meet. Plan your perfect visit.
+        </p>
+
+        <div class="mt-8 flex gap-4">
+          <a 
+            href="/attractions"
+            class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-full shadow-lg transition animate-fade-up delay-300"
+          >
+            Explore Attractions →
+          </a>
+
+          <a
+            href="#plan"
+            class="bg-white/10 hover:bg-white/20 text-white px-6 py-3 rounded-full transition animate-fade-up delay-300"
+          >
+            Plan Your Trip
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAN YOUR TRIP -->
+    <section id="plan" class="max-w-7xl mx-auto px-6 py-20">
+      <h2 class="text-4xl font-bold text-center text-gray-900 mb-12">
+        Plan Your Trip
+      </h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- Weather -->
+        <div class="bg-gradient-to-br from-blue-400 to-blue-500 rounded-2xl text-white p-8 shadow-xl hover:scale-105 transition">
+          <div class="flex items-center gap-4">
+            <div class="text-3xl">🌤️</div>
+            <h3 class="text-2xl font-semibold">Weather</h3>
+          </div>
+          <p class="mt-3 text-sm md:text-base">Mild climate year-round; best months are November–February for sightseeing.</p>
+        </div>
+
+        <!-- Transport -->
+        <div class="bg-gradient-to-br from-green-400 to-green-500 rounded-2xl text-white p-8 shadow-xl hover:scale-105 transition">
+          <div class="flex items-center gap-4">
+            <div class="text-3xl">🚆</div>
+            <h3 class="text-2xl font-semibold">Transport</h3>
+          </div>
+          <p class="mt-3 text-sm md:text-base">Metro, buses, taxis & autos — easy connectivity across the city.</p>
+        </div>
+
+        <!-- Budget -->
+        <div class="bg-gradient-to-br from-yellow-400 to-yellow-500 rounded-2xl text-white p-8 shadow-xl hover:scale-105 transition">
+          <div class="flex items-center gap-4">
+            <div class="text-3xl">💸</div>
+            <h3 class="text-2xl font-semibold">Budget Tips</h3>
+          </div>
+          <p class="mt-3 text-sm md:text-base">Mix local eats and public transport for a wallet-friendly trip.</p>
+        </div>
+
+        <!-- Safety -->
+        <div class="bg-gradient-to-br from-pink-400 to-pink-500 rounded-2xl text-white p-8 shadow-xl hover:scale-105 transition">
+          <div class="flex items-center gap-4">
+            <div class="text-3xl">🛡️</div>
+            <h3 class="text-2xl font-semibold">Safety</h3>
+          </div>
+          <p class="mt-3 text-sm md:text-base">A safe city for solo travellers; usual precautions advised at night.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLACES TO VISIT (BIG, BOLD, REPLACES previous 'Popular Places') -->
+    <section class="bg-blue-50 py-20">
+      <div class="max-w-7xl mx-auto px-6">
+        <h2 class="text-4xl font-bold text-center text-gray-900 mb-8">Places to Visit</h2>
+        <p class="text-center text-gray-600 max-w-3xl mx-auto mb-12">
+          Hand-picked experiences across Bangalore — gardens, heritage, viewpoints, and wildlife.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Card: Lalbagh -->
+          <article class="bg-white rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition">
+            <div class="h-56 overflow-hidden">
+              <img src="/images/lalbagh.jpg" alt="Lalbagh" class="w-full h-full object-cover hover:scale-105 transition" onerror="this.src='/images/default.jpg'"/>
+            </div>
+            <div class="p-6">
+              <h3 class="text-2xl font-semibold">Lalbagh Botanical Garden</h3>
+              <p class="text-gray-600 mt-3">Historic botanical garden with a glasshouse, rare species and seasonal shows.</p>
+              <div class="mt-5 flex items-center justify-between">
+                <a href="/attractions/lalbagh" class="inline-block bg-blue-600 text-white px-5 py-2 rounded-full hover:bg-blue-700 transition">Learn More</a>
+                <span class="text-sm text-gray-500">Lalbagh</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card: Bangalore Palace -->
+          <article class="bg-white rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition">
+            <div class="h-56 overflow-hidden">
+              <img src="/images/bangalorepalace.jpeg" alt="Bangalore Palace" class="w-full h-full object-cover hover:scale-105 transition" onerror="this.src='/images/default.jpg'"/>
+            </div>
+            <div class="p-6">
+              <h3 class="text-2xl font-semibold">Bangalore Palace</h3>
+              <p class="text-gray-600 mt-3">Grandeur and Tudor-inspired architecture with rich royal interiors.</p>
+              <div class="mt-5 flex items-center justify-between">
+                <a href="/attractions/bangalore-palace" class="inline-block bg-blue-600 text-white px-5 py-2 rounded-full hover:bg-blue-700 transition">Learn More</a>
+                <span class="text-sm text-gray-500">Palace</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card: Cubbon Park -->
+          <article class="bg-white rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition">
+            <div class="h-56 overflow-hidden">
+              <img src="/images/cubbon.jpg" alt="Cubbon Park" class="w-full h-full object-cover hover:scale-105 transition" onerror="this.src='/images/default.jpg'"/>
+            </div>
+            <div class="p-6">
+              <h3 class="text-2xl font-semibold">Cubbon Park</h3>
+              <p class="text-gray-600 mt-3">A large green escape with museums, statues and serene walking trails.</p>
+              <div class="mt-5 flex items-center justify-between">
+                <a href="/attractions/cubbon-park" class="inline-block bg-blue-600 text-white px-5 py-2 rounded-full hover:bg-blue-700 transition">Learn More</a>
+                <span class="text-sm text-gray-500">Park</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card: Nandi Hills -->
+          <article class="bg-white rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition">
+            <div class="h-56 overflow-hidden">
+              <img src="/images/nandihills.jpg" alt="Nandi Hills" class="w-full h-full object-cover hover:scale-105 transition" onerror="this.src='/images/default.jpg'"/>
+            </div>
+            <div class="p-6">
+              <h3 class="text-2xl font-semibold">Nandi Hills</h3>
+              <p class="text-gray-600 mt-3">Renowned sunrise spot with panoramic views and peaceful hikes.</p>
+              <div class="mt-5 flex items-center justify-between">
+                <a href="/attractions/nandi-hills" class="inline-block bg-blue-600 text-white px-5 py-2 rounded-full hover:bg-blue-700 transition">Learn More</a>
+                <span class="text-sm text-gray-500">Hill</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card: Bannerghatta -->
+          <article class="bg-white rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition">
+            <div class="h-56 overflow-hidden">
+              <img src="/images/banerghatta.webp" alt="Bannerghatta" class="w-full h-full object-cover hover:scale-105 transition" onerror="this.src='/images/default.jpg'"/>
+            </div>
+            <div class="p-6">
+              <h3 class="text-2xl font-semibold">Bannerghatta National Park</h3>
+              <p class="text-gray-600 mt-3">Wildlife sanctuary with safari, zoo & butterfly park.</p>
+              <div class="mt-5 flex items-center justify-between">
+                <a href="/attractions/bannerghatta" class="inline-block bg-blue-600 text-white px-5 py-2 rounded-full hover:bg-blue-700 transition">Learn More</a>
+                <span class="text-sm text-gray-500">Wildlife</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card: Commercial Street -->
+          <article class="bg-white rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition">
+            <div class="h-56 overflow-hidden">
+              <img src="/images/commercial.jpg" alt="Commercial Street" class="w-full h-full object-cover hover:scale-105 transition" onerror="this.src='/images/default.jpg'"/>
+            </div>
+            <div class="p-6">
+              <h3 class="text-2xl font-semibold">Commercial Street</h3>
+              <p class="text-gray-600 mt-3">Bustling shopping area for fashion, jewelry and street food.</p>
+              <div class="mt-5 flex items-center justify-between">
+                <a href="/attractions/commercial-street" class="inline-block bg-blue-600 text-white px-5 py-2 rounded-full hover:bg-blue-700 transition">Learn More</a>
+                <span class="text-sm text-gray-500">Shopping</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOD & CUISINE -->
+    <section class="max-w-7xl mx-auto px-6 py-20">
+      <h2 class="text-4xl font-bold text-center text-gray-900 mb-8">Bangalore Food & Cuisine</h2>
+      <p class="text-center text-gray-600 max-w-3xl mx-auto mb-12">
+        From crispy dosas to bustling food streets, Bangalore is a paradise for every palate.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition">
+          <img src="/images/food.jpg" class="h-48 w-full object-cover" alt="Dosa" onerror="this.src='/images/default.jpg'"/>
+          <div class="p-6">
+            <h3 class="text-xl font-semibold">South Indian Classics</h3>
+            <p class="text-gray-600 mt-2">Dosa, idli, vada and filter coffee — must try traditional dishes.</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition">
+          <img src="/images/street.jpg" class="h-48 w-full object-cover" alt="Street Food" onerror="this.src='/images/default.jpg'"/>
+          <div class="p-6">
+            <h3 class="text-xl font-semibold">Street Food</h3>
+            <p class="text-gray-600 mt-2">Explore VV Puram and local markets for spicy, savory bites.</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition">
+          <img src="/images/cafe.webp" class="h-48 w-full object-cover" alt="Cafe" onerror="this.src='/images/default.jpg'"/>
+          <div class="p-6">
+            <h3 class="text-xl font-semibold">Cafés & Global Eats</h3>
+            <p class="text-gray-600 mt-2">Trendy cafes and international restaurants across the city.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEST TIME TO VISIT (compact repeated) -->
+    <section class="bg-gradient-to-b from-white to-blue-50 py-16">
+      <div class="max-w-7xl mx-auto px-6">
+        <h2 class="text-3xl font-bold text-center text-gray-900 mb-8">Best Time to Visit</h2>
+
+        <div class="flex flex-col md:flex-row items-center justify-center gap-6">
+          <div class="bg-white p-6 rounded-2xl shadow text-center">
+            <div class="text-xl font-semibold text-blue-600">Winter</div>
+            <div class="text-gray-600 mt-2">Dec – Feb</div>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl shadow text-center">
+            <div class="text-xl font-semibold text-green-600">Spring</div>
+            <div class="text-gray-600 mt-2">Mar – Apr</div>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl shadow text-center">
+            <div class="text-xl font-semibold text-purple-600">Monsoon</div>
+            <div class="text-gray-600 mt-2">Jul – Sep</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVENTS & FESTIVALS -->
+    <section class="max-w-7xl mx-auto px-6 py-20">
+      <h2 class="text-4xl font-bold text-center text-gray-900 mb-10">Events & Festivals</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+          <img src="/images/flower.jpeg" class="h-48 w-full object-cover" onerror="this.src='/images/default.jpg'"/>
+          <div class="p-6">
+            <h3 class="text-xl font-semibold">Lalbagh Flower Show</h3>
+            <p class="text-gray-600 mt-2">A visual extravaganza each January and August.</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+          <img src="/images/karga.jpg" class="h-48 w-full object-cover" onerror="this.src='/images/default.jpg'"/>
+          <div class="p-6">
+            <h3 class="text-xl font-semibold">Karaga Festival</h3>
+            <p class="text-gray-600 mt-2">A centuries-old festival celebrated with fervour in the old city.</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+          <img src="/images/music.jpg" class="h-48 w-full object-cover" onerror="this.src='/images/default.jpg'"/>
+          <div class="p-6">
+            <h3 class="text-xl font-semibold">Bangalore Music Festival</h3>
+            <p class="text-gray-600 mt-2">Live concerts and cultural performances across the city.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENHANCED FOOTER -->
+    <footer class="bg-gray-900 text-gray-300 py-12">
+      <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-10">
+        <div>
+          <h3 class="text-xl font-semibold mb-3">Bangalore Tourism</h3>
+          <p class="text-gray-400">Explore gardens, palaces, culture & food in the heart of Karnataka.</p>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-semibold mb-3">Quick Links</h3>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="/" class="hover:text-white">Home</a></li>
+            <li><a href="/attractions" class="hover:text-white">Attractions</a></li>
+            <li><a href="/gallery" class="hover:text-white">Gallery</a></li>
+            <li><a href="/contact" class="hover:text-white">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-semibold mb-3">Contact</h3>
+          <p class="text-gray-400">Email: info@bangaloretourism.com</p>
+          <p class="text-gray-400">Phone: +91 98765 43210</p>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-semibold mb-3">Map</h3>
+          <div class="w-full h-36 bg-black/10 rounded-lg overflow-hidden">
+            <!-- small map embed (static) -->
+            <iframe class="w-full h-full" src="https://maps.google.com/maps?q=bangalore&z=11&output=embed" loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-center text-gray-500 mt-10">© 2025 Bangalore Tourism</p>
+    </footer>
+
+  </body>
+</html>
+
+<style>
+  /* Animations */
+  .animate-fade-up {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 1s ease-out forwards;
+  }
+  .animate-fade-up.delay-150 { animation-delay: .15s; }
+  .animate-fade-up.delay-300 { animation-delay: .3s; }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes zoom {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.06); }
+  }
+  .animate-zoom { animation: zoom 18s ease-in-out infinite alternate; }
+</style>

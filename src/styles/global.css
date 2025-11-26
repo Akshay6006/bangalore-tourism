@@ -1,0 +1,36 @@
+@import "tailwindcss";
+/* Smooth fade-up animation */
+@keyframes fadein-up {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadein-up {
+  animation: fadein-up 1s ease forwards;
+  opacity: 0;
+}
+
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-500 { animation-delay: 0.5s; }
+
+/* Slow parallax zoom */
+@keyframes slowzoom {
+  from { transform: scale(1.1); }
+  to { transform: scale(1); }
+}
+
+.animate-slowzoom {
+  animation: slowzoom 18s ease-out forwards;
+}
+
+/* Moving light gradient */
+@keyframes movegradient {
+  0% { transform: translateX(-20%); }
+  50% { transform: translateX(20%); }
+  100% { transform: translateX(-20%); }
+}
+
+.animate-movegradient {
+  animation: movegradient 15s ease-in-out infinite;
+}

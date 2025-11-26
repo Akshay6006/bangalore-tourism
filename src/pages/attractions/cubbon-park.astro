@@ -1,0 +1,151 @@
+---
+import "../../styles/global.css";
+import Navbar from "../../components/Navbar.jsx";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Cubbon Park — Bangalore Tourism</title>
+  </head>
+
+  <body class="bg-gray-100">
+    <Navbar client:load />
+
+    <!-- HERO -->
+    <section class="relative h-screen w-full">
+      <img 
+        src="/images/cubbon.jpg" 
+        alt="Cubbon Park"
+        class="absolute inset-0 h-full w-full object-cover"
+      />
+      <div class="absolute inset-0 bg-black/40"></div>
+
+      <div class="relative z-10 h-full flex flex-col items-center justify-center text-center px-4">
+        <h1 class="text-5xl md:text-7xl font-extrabold text-white drop-shadow-lg">
+          Cubbon Park
+        </h1>
+      </div>
+    </section>
+
+    <!-- CONTENT -->
+    <section class="max-w-6xl mx-auto px-6 py-20 space-y-20">
+
+      <!-- ABOUT -->
+      <div class="space-y-6">
+        <h2 class="text-4xl font-bold text-gray-900">About</h2>
+        <p class="text-lg text-gray-700 leading-relaxed">
+          Cubbon Park is a lush 300-acre green oasis in the heart of Bangalore.
+          It features walking paths, museums, heritage buildings, and a peaceful environment perfect for families, joggers, and nature lovers.
+        </p>
+      </div>
+
+      <hr class="border-t border-gray-300 opacity-50" />
+
+      <!-- HISTORY -->
+      <div class="space-y-6">
+        <h2 class="text-4xl font-bold text-gray-900">History</h2>
+        <p class="text-lg text-gray-700 leading-relaxed">
+          Established in 1870 by Major General Richard Sankey, the park was later named after Sir Mark Cubbon.
+          It was designed to be a public promenade and remains one of Bangalore’s most iconic urban parks.
+        </p>
+      </div>
+
+      <hr class="border-t border-gray-300 opacity-50" />
+
+      <!-- HOURS -->
+      <div class="space-y-6">
+        <h2 class="text-4xl font-bold text-gray-900">Visiting Hours</h2>
+        <p class="text-lg text-gray-700">
+          🕕 <strong>6:00 AM – 6:00 PM</strong> (Open Daily)
+        </p>
+      </div>
+
+      <hr class="border-t border-gray-300 opacity-50" />
+
+      <!-- ENTRY FEE -->
+      <div class="space-y-6">
+        <h2 class="text-4xl font-bold text-gray-900">Entry Fee</h2>
+
+        <ul class="text-lg text-gray-700 space-y-2 leading-relaxed">
+          <li>✔ Entry: <strong>Free</strong></li>
+          <li>✔ Toy Train Ride: <strong>₹20 – ₹50</strong></li>
+          <li>✔ Museum Entry (Optional): <strong>₹20 – ₹40</strong></li>
+        </ul>
+      </div>
+
+      <hr class="border-t border-gray-300 opacity-50" />
+
+      <!-- WHAT TO DO -->
+      <div class="space-y-6">
+        <h2 class="text-4xl font-bold text-gray-900">What To Do</h2>
+
+        <ul class="list-disc list-inside text-lg text-gray-700 space-y-3">
+          <li>Take peaceful morning walks under giant banyan and rain trees</li>
+          <li>Visit the Sheshadri Iyer Memorial Hall & Library</li>
+          <li>Enjoy the toy train ride for kids</li>
+          <li>Relax on the open lawns and picnic spots</li>
+          <li>Explore the State Archeological Museum</li>
+        </ul>
+      </div>
+
+      <hr class="border-t border-gray-300 opacity-50" />
+
+      <!-- MAP -->
+      <div class="space-y-6">
+        <h2 class="text-4xl font-bold text-gray-900">Location Map</h2>
+
+        <div class="w-full h-[450px] rounded-xl overflow-hidden shadow-xl">
+          <iframe
+            src="https://maps.google.com/maps?q=cubbon%20park%20bangalore&z=13&output=embed"
+            class="w-full h-full"
+          ></iframe>
+        </div>
+      </div>
+
+      <hr class="border-t border-gray-300 opacity-50" />
+
+      <div>
+        <a href="/attractions"
+          class="inline-block bg-gray-900 text-white px-6 py-3 rounded-full hover:bg-gray-800 transition">
+          ← Back to Attractions
+        </a>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-gray-300 py-12 mt-20">
+      <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-10">
+        <div>
+          <h3 class="text-xl font-semibold mb-3">Bangalore Tourism</h3>
+          <p class="text-gray-400">Explore gardens, palaces, culture & food.</p>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-semibold mb-3">Quick Links</h3>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="/" class="hover:text-white">Home</a></li>
+            <li><a href="/attractions" class="hover:text-white">Attractions</a></li>
+            <li><a href="/contact" class="hover:text-white">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-semibold mb-3">Contact</h3>
+          <p class="text-gray-400">info@bangaloretourism.com</p>
+          <p class="text-gray-400">+91 98765 43210</p>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-semibold mb-3">Location</h3>
+          <div class="w-full h-36 bg-black/10 rounded-lg overflow-hidden">
+            <iframe class="w-full h-full" src="https://maps.google.com/maps?q=bangalore&z=11&output=embed"></iframe>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-center text-gray-500 mt-10">© 2025 Bangalore Tourism</p>
+    </footer>
+
+  </body>
+</html>

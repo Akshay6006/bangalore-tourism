@@ -1,0 +1,114 @@
+---
+import "../styles/global.css";
+import Navbar from "../components/Navbar.jsx";
+
+const attractions = [
+  {
+    name: "Lalbagh Botanical Garden",
+    short: "Historic garden with a glasshouse & seasonal flower shows.",
+    img: "/images/lalbagh.jpg",
+    link: "/attractions/lalbagh",
+  },
+  {
+    name: "Cubbon Park",
+    short: "A peaceful green space with museums & walking paths.",
+    img: "/images/cubbon.jpg",
+    link: "/attractions/cubbon-park",
+  },
+  {
+    name: "Bangalore Palace",
+    short: "Majestic Tudor-style royal palace with ornate interiors.",
+    img: "/images/bangalorepalace.jpeg",
+    link: "/attractions/bangalore-palace",
+  },
+  {
+    name: "ISKCON Temple",
+    short: "Beautiful modern temple with spiritual ambience.",
+    img: "/images/iskon.webp",
+    link: "/attractions/iskcon-temple",
+  },
+  {
+    name: "Nandi Hills",
+    short: "Famous sunrise viewpoint near Bangalore.",
+    img: "/images/nandihills.jpg",
+    link: "/attractions/nandi-hills",
+  },
+  {
+    name: "Bannerghatta National Park",
+    short: "Wildlife safari with tigers, lions & butterfly park.",
+    img: "/images/banerghatta.webp",
+    link: "/attractions/bannerghatta",
+  },
+  {
+    name: "Commercial Street",
+    short: "Popular shopping street for clothes, jewelry & food.",
+    img: "/images/commercial.jpg",
+    link: "/attractions/commercial-street",
+  },
+  {
+    name: "Vidhana Soudha",
+    short: "Seat of Karnataka Legislature — iconic architecture.",
+    img: "/images/vidhan.jpg",
+    link: "/attractions/vidhana-soudha",
+  },
+];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Bangalore Attractions</title>
+  </head>
+
+  <body class="bg-gray-100">
+    <Navbar client:load />
+
+    <!-- Page Header -->
+    <header class="bg-white border-b shadow-sm">
+      <div class="max-w-7xl mx-auto px-6 py-10">
+        <h1 class="text-4xl font-extrabold text-gray-900">
+          Top Attractions in Bangalore
+        </h1>
+        <p class="text-gray-600 mt-3 text-lg max-w-2xl">
+          Explore the best places to visit — parks, palaces, viewpoints, temples, and more.
+        </p>
+      </div>
+    </header>
+
+    <!-- Grid -->
+    <main class="max-w-7xl mx-auto px-6 py-16">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+
+        {attractions.map((a) => (
+          <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition p-0 overflow-hidden">
+
+            <div class="h-56 w-full overflow-hidden">
+              <img
+                src={a.img}
+                alt={a.name}
+                class="w-full h-full object-cover hover:scale-110 transition duration-500"
+              />
+            </div>
+
+            <div class="p-5">
+              <h3 class="text-xl font-semibold text-gray-900">{a.name}</h3>
+              <p class="text-gray-600 mt-2">{a.short}</p>
+
+              <a
+                href={a.link}
+                class="mt-4 inline-block bg-blue-600 text-white px-5 py-2 rounded-full hover:bg-blue-700 transition"
+              >
+                Learn More →
+              </a>
+            </div>
+          </div>
+        ))}
+
+      </div>
+    </main>
+
+    <footer class="text-center text-gray-600 py-10 border-t mt-10">
+      © 2025 Bangalore Tourism • Astro + React + Tailwind
+    </footer>
+  </body>
+</html>

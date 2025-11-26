@@ -1,0 +1,168 @@
+---
+import "../../styles/global.css";
+import Navbar from "../../components/Navbar.jsx";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Bannerghatta National Park — Bangalore Tourism</title>
+  </head>
+
+  <body class="bg-gray-100">
+    <Navbar client:load />
+
+    <!-- HERO -->
+    <section class="relative h-screen w-full">
+      <img 
+        src="/images/banerghatta.webp" 
+        alt="Bannerghatta National Park"
+        class="absolute inset-0 h-full w-full object-cover"
+      />
+      <div class="absolute inset-0 bg-black/40"></div>
+
+      <div class="relative z-10 h-full flex flex-col items-center justify-center text-center px-4">
+        <h1 class="text-5xl md:text-7xl font-extrabold text-white drop-shadow-lg">
+          Bannerghatta National Park
+        </h1>
+      </div>
+    </section>
+
+    <!-- CONTENT -->
+    <section class="max-w-6xl mx-auto px-6 py-20 space-y-20">
+
+      <!-- ABOUT -->
+      <div class="space-y-6">
+        <h2 class="text-4xl font-bold text-gray-900">About</h2>
+        <p class="text-lg text-gray-700 leading-relaxed">
+          Bannerghatta National Park is one of the most popular wildlife destinations near Bangalore.
+          Spread across 260 sq. km, the park offers safari experiences, a zoo, a butterfly park, 
+          rescue center, trekking trails, and nature camps. It is an excellent destination 
+          for wildlife lovers and family trips.
+        </p>
+      </div>
+
+      <hr class="border-t border-gray-300 opacity-50" />
+
+      <!-- HISTORY -->
+      <div class="space-y-6">
+        <h2 class="text-4xl font-bold text-gray-900">History</h2>
+        <p class="text-lg text-gray-700 leading-relaxed">
+          Established in 1971, Bannerghatta was initially created as a conservation reserve.
+          Over the years, it expanded into a full-fledged national park with safari routes, 
+          animal rehabilitation centers, and India's first butterfly park.
+          It plays a major role in wildlife protection and eco-tourism in Karnataka.
+        </p>
+      </div>
+
+      <hr class="border-t border-gray-300 opacity-50" />
+
+      <!-- TIMINGS -->
+      <div class="space-y-6">
+        <h2 class="text-4xl font-bold text-gray-900">Visiting Hours</h2>
+        <ul class="text-lg text-gray-700 leading-relaxed space-y-2">
+          <li>✔ Safari Timings: <strong>10:00 AM – 4:30 PM</strong></li>
+          <li>✔ Zoo Timings: <strong>9:30 AM – 5:00 PM</strong></li>
+          <li>✔ Closed on: <strong>Tuesdays</strong></li>
+        </ul>
+      </div>
+
+      <hr class="border-t border-gray-300 opacity-50" />
+
+      <!-- ENTRY FEE -->
+      <div class="space-y-6">
+        <h2 class="text-4xl font-bold text-gray-900">Entry Fee</h2>
+
+        <ul class="text-lg text-gray-700 leading-relaxed space-y-2">
+          <li>✔ Grand Safari (Adults): <strong>₹500 – ₹650</strong></li>
+          <li>✔ Grand Safari (Children): <strong>₹250 – ₹350</strong></li>
+          <li>✔ Zoo Entry (Adults): <strong>₹100</strong></li>
+          <li>✔ Zoo Entry (Children): <strong>₹50</strong></li>
+          <li>✔ Butterfly Park: Included in Zoo Ticket</li>
+        </ul>
+
+        <a
+          href="https://bannerghattabiologicalpark.org/"
+          target="_blank"
+          class="inline-block mt-4 bg-blue-600 text-white px-8 py-3 rounded-full text-lg hover:bg-blue-700 transition"
+        >
+          Book Safari Tickets →
+        </a>
+      </div>
+
+      <hr class="border-t border-gray-300 opacity-50" />
+
+      <!-- WHAT TO DO -->
+      <div class="space-y-6">
+        <h2 class="text-4xl font-bold text-gray-900">What To Do</h2>
+
+        <ul class="list-disc list-inside text-lg text-gray-700 space-y-3">
+          <li>Experience lion, tiger, and bear safaris</li>
+          <li>Explore India’s first butterfly park</li>
+          <li>Visit the zoo and animal rescue center</li>
+          <li>Walk through lush forest trekking trails</li>
+          <li>Enjoy birdwatching and photography</li>
+        </ul>
+      </div>
+
+      <hr class="border-t border-gray-300 opacity-50" />
+
+      <!-- MAP -->
+      <div class="space-y-6">
+        <h2 class="text-4xl font-bold text-gray-900">Location Map</h2>
+
+        <div class="w-full h-[450px] rounded-xl overflow-hidden shadow-xl">
+          <iframe
+            src="https://maps.google.com/maps?q=Bannerghatta%20National%20Park&z=13&output=embed"
+            class="w-full h-full"
+            loading="lazy"
+          ></iframe>
+        </div>
+      </div>
+
+      <hr class="border-t border-gray-300 opacity-50" />
+
+      <div>
+        <a href="/attractions"
+          class="inline-block bg-gray-900 text-white px-6 py-3 rounded-full hover:bg-gray-800 transition">
+          ← Back to Attractions
+        </a>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-gray-300 py-12 mt-20">
+      <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-10">
+        <div>
+          <h3 class="text-xl font-semibold mb-3">Bangalore Tourism</h3>
+          <p class="text-gray-400">Explore wildlife, nature & adventure near Bangalore.</p>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-semibold mb-3">Quick Links</h3>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="/" class="hover:text-white">Home</a></li>
+            <li><a href="/attractions" class="hover:text-white">Attractions</a></li>
+            <li><a href="/contact" class="hover:text-white">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-semibold mb-3">Contact</h3>
+          <p class="text-gray-400">info@bangaloretourism.com</p>
+          <p class="text-gray-400">+91 98765 43210</p>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-semibold mb-3">Location</h3>
+          <div class="w-full h-36 bg-black/10 rounded-lg overflow-hidden">
+            <iframe class="w-full h-full" src="https://maps.google.com/maps?q=bangalore&z=11&output=embed"></iframe>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-center text-gray-500 mt-10">© 2025 Bangalore Tourism</p>
+    </footer>
+
+  </body>
+</html>

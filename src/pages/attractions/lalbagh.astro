@@ -1,0 +1,180 @@
+---
+import "../../styles/global.css";
+import Navbar from "../../components/Navbar.jsx";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Lalbagh Botanical Garden — Bangalore Tourism</title>
+  </head>
+
+  <body class="bg-gray-100">
+    <Navbar client:load />
+
+    <!-- HERO SECTION — EXACT SAME AS HOME PAGE -->
+    <section class="relative h-screen w-full">
+      <img 
+        src="/images/lalbagh.jpg" 
+        alt="Lalbagh Botanical Garden"
+        class="absolute inset-0 h-full w-full object-cover"
+      />
+
+      <div class="absolute inset-0 bg-black/40"></div>
+
+      <div class="relative z-10 h-full flex flex-col items-center justify-center text-center px-4">
+        <h1 class="text-5xl md:text-7xl font-extrabold text-white drop-shadow-lg">
+          Lalbagh Botanical Garden
+        </h1>
+      </div>
+    </section>
+
+    <!-- CONTENT SECTION -->
+    <!-- CONTENT SECTION -->
+<section class="max-w-6xl mx-auto px-6 py-20 space-y-20">
+
+  <!-- ABOUT SECTION -->
+  <div class="space-y-6">
+    <h2 class="text-4xl font-bold text-gray-900">About</h2>
+    <p class="text-lg text-gray-700 leading-relaxed">
+      Lalbagh Botanical Garden is one of the oldest and most beautiful gardens in India.
+      Originating in the 1760s under Hyder Ali and expanded by Tipu Sultan, it is home to over
+      1,000 species of plants, flower shows, ancient rocks, and the iconic Glass House inspired by London's Crystal Palace.
+    </p>
+  </div>
+
+  <!-- Divider -->
+  <hr class="border-t border-gray-300 opacity-50" />
+
+  <!-- HISTORY -->
+  <div class="space-y-6">
+    <h2 class="text-4xl font-bold text-gray-900">History</h2>
+    <p class="text-lg text-gray-700 leading-relaxed">
+      The garden began in 1760 as a Mughal-style garden.
+      Hyder Ali imported rare plants from Persia, Afghanistan, and France.
+      During the British era, botanists added horticultural structures and labs,
+      making Lalbagh one of the world’s most scientifically maintained botanical gardens.
+    </p>
+  </div>
+
+  <!-- Divider -->
+  <hr class="border-t border-gray-300 opacity-50" />
+
+  <!-- VISITING HOURS -->
+  <div class="space-y-6">
+    <h2 class="text-4xl font-bold text-gray-900">Visiting Hours</h2>
+    <p class="text-lg text-gray-700">
+      🕕 <strong>6:00 AM – 7:00 PM</strong> (Open Daily)
+    </p>
+  </div>
+
+  <!-- Divider -->
+  <hr class="border-t border-gray-300 opacity-50" />
+
+  <!-- ENTRY FEE -->
+  <div class="space-y-6">
+    <h2 class="text-4xl font-bold text-gray-900">Entry Fee</h2>
+
+    <ul class="text-lg text-gray-700 leading-relaxed space-y-2">
+      <li>✔ Adults: <strong>₹30</strong></li>
+      <li>✔ Children (below 12 years): <strong>Free</strong></li>
+      <li>✔ Camera: <strong>₹50</strong> (optional)</li>
+      <li>✔ Flower Show Time: <strong>₹70 – ₹100</strong> (Jan & Aug)</li>
+    </ul>
+
+    <a
+      href="https://www.lalbagh-bangalore.com/tickets"
+      target="_blank"
+      class="inline-block mt-4 bg-blue-600 text-white px-8 py-3 rounded-full text-lg hover:bg-blue-700 transition"
+    >
+      Book Tickets →
+    </a>
+  </div>
+
+  <!-- Divider -->
+  <hr class="border-t border-gray-300 opacity-50" />
+
+  <!-- THINGS TO DO -->
+  <div class="space-y-6">
+    <h2 class="text-4xl font-bold text-gray-900">What To Do</h2>
+
+    <ul class="text-lg text-gray-700 leading-relaxed space-y-3 list-disc list-inside">
+      <li>Visit the beautiful Glass House</li>
+      <li>Morning walk around the peaceful Lalbagh Lake</li>
+      <li>Explore rare plant species & centuries-old trees</li>
+      <li>Check out the 3 billion-year-old ancient rock formations</li>
+      <li>Attend the famous Flower Shows during Independence Day & Republic Day</li>
+    </ul>
+  </div>
+
+  <!-- Divider -->
+  <hr class="border-t border-gray-300 opacity-50" />
+
+  <!-- MAP -->
+  <div class="space-y-6">
+    <h2 class="text-4xl font-bold text-gray-900">Location Map</h2>
+
+    <div class="w-full h-[450px] rounded-xl overflow-hidden shadow-xl">
+      <iframe
+        src="https://maps.google.com/maps?q=lalbagh%20bangalore&z=13&output=embed"
+        class="w-full h-full"
+        loading="lazy"
+      ></iframe>
+    </div>
+  </div>
+
+  <!-- Divider -->
+  <hr class="border-t border-gray-300 opacity-50" />
+
+  <!-- BACK BUTTON -->
+  <div>
+    <a
+      href="/attractions"
+      class="inline-block bg-gray-900 text-white px-6 py-3 rounded-full hover:bg-gray-800 transition"
+    >
+      ← Back to Attractions
+    </a>
+  </div>
+</section>
+
+
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-gray-300 py-12 mt-20">
+      <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-10">
+
+        <div>
+          <h3 class="text-xl font-semibold mb-3">Bangalore Tourism</h3>
+          <p class="text-gray-400">Explore gardens, palaces, culture & food in the heart of Karnataka.</p>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-semibold mb-3">Quick Links</h3>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="/" class="hover:text-white">Home</a></li>
+            <li><a href="/attractions" class="hover:text-white">Attractions</a></li>
+            <li><a href="/contact" class="hover:text-white">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-semibold mb-3">Contact</h3>
+          <p class="text-gray-400">Email: info@bangaloretourism.com</p>
+          <p class="text-gray-400">Phone: +91 98765 43210</p>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-semibold mb-3">Location</h3>
+          <div class="w-full h-36 bg-black/10 rounded-lg overflow-hidden">
+            <iframe class="w-full h-full"
+              src="https://maps.google.com/maps?q=bangalore&z=11&output=embed">
+            </iframe>
+          </div>
+        </div>
+
+      </div>
+      <p class="text-center text-gray-500 mt-10">© 2025 Bangalore Tourism</p>
+    </footer>
+
+  </body>
+</html>
